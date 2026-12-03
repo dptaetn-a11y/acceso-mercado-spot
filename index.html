@@ -3,21 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reporte Diario Mercado Spot - AETN</title>
-  <link rel="icon" type="image/png" href="./LOGO-AETN-2.png">
-  <link rel="apple-touch-icon" href="./LOGO-AETN-2.png">
+  <title>Mercado Spot - AETN</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./LOGO-AETN-2.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./LOGO-AETN-2.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Mercado Spot">
   <meta name="theme-color" content="#0f172a">
   <script>
     const URL_REPORTE = "https://script.google.com/macros/s/AKfycbxMorLBMkMG_SIC1TqvETsZGnegrJASKKDpyx6Fy5t_6i3q68ni0ePwRZ1pc9dXBFT-/exec";
-    setTimeout(() => {
-      window.location.replace(URL_REPORTE);
-    }, 1200);
+    const params = new URLSearchParams(window.location.search);
+
+    if (!params.has("anclar")) {
+      setTimeout(() => {
+        window.location.replace(URL_REPORTE);
+      }, 2500);
+    }
   </script>
 </head>
-<body style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;background:#f8fafc;color:#1e293b;">
-  <img src="./LOGO-AETN-2.png" alt="AETN" style="width:96px;height:96px;object-fit:contain;margin-bottom:16px;">
-  <p style="font-size:15px;">Cargando Reporte Diario Mercado Spot...</p>
+<body style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;background:#f8fafc;color:#1e293b;text-align:center;padding:20px;">
+  <img src="./LOGO-AETN-2.png" alt="AETN" style="width:110px;height:110px;object-fit:contain;margin-bottom:16px;">
+  <p style="font-size:16px;font-weight:600;margin:0 0 8px 0;">Reporte Diario Mercado Spot</p>
+  <p style="font-size:14px;color:#64748b;margin:0 0 20px 0;">Cargando aplicación...</p>
+  <a href="https://script.google.com/macros/s/AKfycbxMorLBMkMG_SIC1TqvETsZGnegrJASKKDpyx6Fy5t_6i3q68ni0ePwRZ1pc9dXBFT-/exec" style="font-size:13px;color:#2563eb;text-decoration:none;">Ingresar ahora</a>
 </body>
 </html>
