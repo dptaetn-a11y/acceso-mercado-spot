@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mercado Spot</title>
-  <meta name="apple-mobile-web-app-title" content="Mercado Spot">
-  <meta name="application-name" content="Mercado Spot">
+  <title>Reporte Diario Mercado Spot - AETN</title>
+  <link rel="icon" type="image/png" href="./LOGO-AETN-2.png">
+  <link rel="apple-touch-icon" href="./LOGO-AETN-2.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mercado Spot">
   <meta name="theme-color" content="#0f172a">
-  <link rel="icon" type="image/png" href="LOGO-AETN-2.png">
-  <link rel="apple-touch-icon" href="LOGO-AETN-2.png">
   <script>
-    window.location.replace("https://script.google.com/macros/s/AKfycbxSj7wPyGJlzQIPMmLz1osaP5DUNDZb14kj78FsrqUEbp0LGytWSITZkawo_UGKVg/exec");
+    const URL_REPORTE = "https://script.google.com/macros/s/AKfycbxMorLBMkMG_SIC1TqvETsZGnegrJASKKDpyx6Fy5t_6i3q68ni0ePwRZ1pc9dXBFT-/exec";
+    setTimeout(() => {
+      window.location.replace(URL_REPORTE);
+    }, 1200);
   </script>
 </head>
-<body style="font-family: sans-serif; text-align: center; padding-top: 40px;">
-  <p>Redirigiendo a Reporte Diario Mercado Spot...</p>
-  <a href="https://script.google.com/macros/s/AKfycbxSj7wPyGJlzQIPMmLz1osaP5DUNDZb14kj78FsrqUEbp0LGytWSITZkawo_UGKVg/exec">Abrir reporte</a>
+<body style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;background:#f8fafc;color:#1e293b;">
+  <img src="./LOGO-AETN-2.png" alt="AETN" style="width:96px;height:96px;object-fit:contain;margin-bottom:16px;">
+  <p style="font-size:15px;">Cargando Reporte Diario Mercado Spot...</p>
 </body>
 </html>
