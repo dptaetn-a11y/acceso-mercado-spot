@@ -10,21 +10,56 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Mercado Spot">
   <meta name="theme-color" content="#0f172a">
-  <script>
-    const URL_REPORTE = "https://script.google.com/macros/s/AKfycbxMorLBMkMG_SIC1TqvETsZGnegrJASKKDpyx6Fy5t_6i3q68ni0ePwRZ1pc9dXBFT-/exec";
-    const params = new URLSearchParams(window.location.search);
-
-    if (!params.has("anclar")) {
-      setTimeout(() => {
-        window.location.replace(URL_REPORTE);
-      }, 2500);
-    }
-  </script>
 </head>
-<body style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;background:#f8fafc;color:#1e293b;text-align:center;padding:20px;">
+<body style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;font-family:sans-serif;background:#f8fafc;color:#1e293b;text-align:center;padding:20px;box-sizing:border-box;">
   <img src="./LOGO-AETN-2.png" alt="AETN" style="width:110px;height:110px;object-fit:contain;margin-bottom:16px;">
-  <p style="font-size:16px;font-weight:600;margin:0 0 8px 0;">Reporte Diario Mercado Spot</p>
-  <p style="font-size:14px;color:#64748b;margin:0 0 20px 0;">Cargando aplicación...</p>
-  <a href="https://script.google.com/macros/s/AKfycbxMorLBMkMG_SIC1TqvETsZGnegrJASKKDpyx6Fy5t_6i3q68ni0ePwRZ1pc9dXBFT-/exec" style="font-size:13px;color:#2563eb;text-decoration:none;">Ingresar ahora</a>
+  <p style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Reporte Diario Mercado Spot</p>
+  <p style="font-size:14px;color:#64748b;margin:0 0 20px 0;">Acceso institucional en fase de pruebas</p>
+
+  <div id="box-instalar" style="display:none;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:16px;max-width:340px;width:100%;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+    <p style="font-size:14px;font-weight:600;margin:0 0 12px 0;">¿Deseas instalar la aplicación en tu pantalla de inicio?</p>
+    <div style="display:flex;gap:10px;justify-content:center;">
+      <button id="btn-instalar" style="background:#0f172a;color:#ffffff;border:none;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">
+        Sí, instalar
+      </button>
+      <button id="btn-omitir" style="background:#e2e8f0;color:#1e293b;border:none;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">
+        No, por ahora
+      </button>
+    </div>
+  </div>
+
+  <a href="https://script.google.com/macros/s/AKfycbxMorLBMkMG_SIC1TqvETsZGnegrJASKKDpyx6Fy5t_6i3q68ni0ePwRZ1pc9dXBFT-/exec"
+     style="display:inline-block;background:#0284c7;color:#ffffff;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;">
+    Ingresar ahora
+  </a>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    let eventoInstalacion = null;
+    const boxInstalar = document.getElementById("box-instalar");
+    const btnInstalar = document.getElementById("btn-instalar");
+    const btnOmitir = document.getElementById("btn-omitir");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      eventoInstalacion = e;
+      boxInstalar.style.display = "block";
+    });
+
+    btnInstalar.addEventListener("click", async () => {
+      if (!eventoInstalacion) return;
+      eventoInstalacion.prompt();
+      await eventoInstalacion.userChoice;
+      eventoInstalacion = null;
+      boxInstalar.style.display = "none";
+    });
+
+    btnOmitir.addEventListener("click", () => {
+      boxInstalar.style.display = "none";
+    });
+  </script>
 </body>
 </html>
