@@ -8,15 +8,16 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./LOGO-AETN-2.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./LOGO-AETN-2.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Mercado Spot">
   <meta name="theme-color" content="#0f172a">
 </head>
-<body style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;font-family:sans-serif;background:#f8fafc;color:#1e293b;text-align:center;padding:20px;box-sizing:border-box;">
+<body style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8fafc;color:#1e293b;text-align:center;padding:20px;box-sizing:border-box;">
   <img src="./LOGO-AETN-2.png" alt="AETN" style="width:110px;height:110px;object-fit:contain;margin-bottom:16px;">
-  <p style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Reporte Diario Mercado Spot</p>
-  <p style="font-size:14px;color:#64748b;margin:0 0 20px 0;">Acceso institucional en fase de pruebas</p>
+  <p style="font-size:18px;font-weight:700;margin:0 0 24px 0;">Reporte Diario Mercado Spot</p>
 
-  <div id="box-instalar" style="display:none;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:16px;max-width:340px;width:100%;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+  <!-- Recuadro de instalación de App (Android / Escritorio) -->
+  <div id="box-instalar" style="display:none;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:16px;max-width:340px;width:100%;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
     <p style="font-size:14px;font-weight:600;margin:0 0 12px 0;">¿Deseas instalar la aplicación en tu pantalla de inicio?</p>
     <div style="display:flex;gap:10px;justify-content:center;">
       <button id="btn-instalar" style="background:#0f172a;color:#ffffff;border:none;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">
@@ -28,6 +29,15 @@
     </div>
   </div>
 
+  <!-- Guía de instalación para iPhone / iPad -->
+  <div id="box-ios" style="display:none;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:14px 16px;max-width:340px;width:100%;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,0.05);font-size:13px;line-height:1.45;color:#334155;">
+    <p style="font-weight:700;margin:0 0 6px 0;color:#0f172a;">Instalar en iPhone</p>
+    <p style="margin:0;">
+      Toca el botón <strong>Compartir</strong> en Safari y selecciona <strong>Agregar a inicio</strong> para guardar el acceso directo con el logo de AETN.
+    </p>
+  </div>
+
+  <!-- Botón principal de ingreso -->
   <a href="https://script.google.com/macros/s/AKfycbxMorLBMkMG_SIC1TqvETsZGnegrJASKKDpyx6Fy5t_6i3q68ni0ePwRZ1pc9dXBFT-/exec"
      style="display:inline-block;background:#0284c7;color:#ffffff;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;">
     Ingresar ahora
@@ -38,6 +48,16 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
+    // --- Detección para iPhone / iPad (cuando aún no está en pantalla de inicio) ---
+    const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const yaInstaladaIOS = window.navigator.standalone === true;
+    const boxIOS = document.getElementById("box-ios");
+
+    if (esIOS && !yaInstaladaIOS) {
+      boxIOS.style.display = "block";
+    }
+
+    // --- Lógica de instalación PWA (Android / Escritorio) ---
     let eventoInstalacion = null;
     const boxInstalar = document.getElementById("box-instalar");
     const btnInstalar = document.getElementById("btn-instalar");
